@@ -7,7 +7,8 @@ export function getInputs(): string[] {
 	const inputs: string[] = []
 	try {
 		_input ??= new Input() // Lazy load
-		for (let i = 0; i < _input.getPortCount(); i++) {
+		const portCount = _input.getPortCount()
+		for (let i = 0; i < portCount; i++) {
 			let counter = 0
 			const portName = _input.getPortName(i)
 			let numberedPortName = portName
@@ -27,7 +28,8 @@ export function getOutputs(): string[] {
 	const outputs: string[] = []
 	try {
 		_output ??= new Output() // Lazy load
-		for (let i = 0; i < _output.getPortCount(); i++) {
+		const portCount = _output.getPortCount()
+		for (let i = 0; i < portCount; i++) {
 			let counter = 0
 			const portName = _output.getPortName(i)
 			let numberedPortName = portName
