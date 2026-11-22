@@ -18,8 +18,8 @@ export function getInputs(): string[] {
 			}
 			inputs.push(numberedPortName)
 		}
-	} catch {
-		/* empty */
+	} catch (e: any) {
+		inputs.push('EXCEPTION: ' + e.toString())
 	}
 	return inputs
 }
@@ -39,8 +39,8 @@ export function getOutputs(): string[] {
 			}
 			outputs.push(numberedPortName)
 		}
-	} catch {
-		/* empty */
+	} catch (e: any) {
+		outputs.push('EXCEPTION: ' + e.toString())
 	}
 	return outputs
 }
