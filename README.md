@@ -61,6 +61,7 @@ The port names vary in format by platform;
   - Launchkey Mini MK3:
     - `Launchkey Mini MK3:Launchkey Mini MK3 MIDI 2 ([0-9]+):1` OR `Launchkey Mini MK3:Launchkey Mini MK3 Launchkey Mi ([0-9]+):1`
   - Akai APC Mini: `APC MINI:APC MINI MIDI 1 ([0-9]+):0`
+  - Akai APC Mini MK2: `APC mini mk2:APC mini mk2 Control ([0-9]+):0`
   - Akai MIDI mix: `MIDI Mix:MIDI Mix MIDI 1 ([0-9]+):0`
 - On MacOS:
   - Launchpad X: ???
