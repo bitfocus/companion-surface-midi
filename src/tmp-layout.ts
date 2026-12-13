@@ -834,7 +834,6 @@ const NovationLaunchkeyMiniMK3Layout: MidiLayoutDefinition = {
 const AkaiAPCMiniMK2Layout: MidiLayoutDefinition = {
 	// https://cdn.inmusicbrands.com/akai/attachments/APC%20mini%20mk2%20-%20Communication%20Protocol%20-%20v1.0.pdf
 	supportsBrightness: true, // Brightness for preset colors would be done using the channel number: 0 = 10%, 1 = 25%, 2 = 50%, 3 = 65%, 4 = 75%, 5 = 90%, 6 = 100% but we have full RGB
-	canChangePage: { label: 'Track button 7 & 8 (arrow left and right) change Page' },
 	buttons: {
 		// Row 1
 		'0/0': { type: 'noteon', channel: 0, note: 0x38 },
@@ -934,10 +933,6 @@ const AkaiAPCMiniMK2Layout: MidiLayoutDefinition = {
 		'8/6': { type: 'noteon', channel: 0, note: 0x6a, extendedModeOnly: true },
 		'8/7': { type: 'noteon', channel: 0, note: 0x6b, extendedModeOnly: true },
 		'8/8': { type: 'noteon', channel: 0, note: 0x7a, extendedModeOnly: true }, // Shift button - Does not support color at all - Extended mode only
-	},
-	extraButtons: {
-		'page/left': { type: 'noteon', channel: 0, note: 0x6a },
-		'page/right': { type: 'noteon', channel: 0, note: 0x6b },
 	},
 	transferVariables: [
 		// Faders below the last row
@@ -1087,12 +1082,31 @@ const AkaiAPCMiniLayout: MidiLayoutDefinition = {
 	...AkaiAPCMiniMK2Layout,
 	supportsBrightness: false, // NOPE, theres only 3 colors!!!
 	canChangePage: {
-		label:
-			'Track buttons 3 & 4 (arrow left and right) change Page ---- NOTE about controller: only Green, Red and Yellow colors are available on this controller!',
+		label: 'NOTE about controller: only Green, Red and Yellow colors are available on this controller!',
 	},
-	extraButtons: {
-		'page/left': { type: 'noteon', channel: 0, note: 66 },
-		'page/right': { type: 'noteon', channel: 0, note: 67 },
+	buttons: {
+		...AkaiAPCMiniMK2Layout.buttons,
+
+		// Column 9 - Scene Launch - Does not support RGB: off/on green - Extended mode only
+		'0/8': { type: 'noteon', channel: 0, note: 0x52, extendedModeOnly: true },
+		'1/8': { type: 'noteon', channel: 0, note: 0x53, extendedModeOnly: true },
+		'2/8': { type: 'noteon', channel: 0, note: 0x54, extendedModeOnly: true },
+		'3/8': { type: 'noteon', channel: 0, note: 0x55, extendedModeOnly: true },
+		'4/8': { type: 'noteon', channel: 0, note: 0x56, extendedModeOnly: true },
+		'5/8': { type: 'noteon', channel: 0, note: 0x57, extendedModeOnly: true },
+		'6/8': { type: 'noteon', channel: 0, note: 0x58, extendedModeOnly: true },
+		'7/8': { type: 'noteon', channel: 0, note: 0x59, extendedModeOnly: true },
+
+		// Row 9 - Track Buttons 1-8 - Does not support RGB: off/on red - Extended mode only
+		'8/0': { type: 'noteon', channel: 0, note: 0x40, extendedModeOnly: true }, // Up
+		'8/1': { type: 'noteon', channel: 0, note: 0x41, extendedModeOnly: true }, // Down
+		'8/2': { type: 'noteon', channel: 0, note: 0x42, extendedModeOnly: true }, // Left
+		'8/3': { type: 'noteon', channel: 0, note: 0x43, extendedModeOnly: true }, // Right
+		'8/4': { type: 'noteon', channel: 0, note: 0x44, extendedModeOnly: true }, // Volume
+		'8/5': { type: 'noteon', channel: 0, note: 0x45, extendedModeOnly: true }, // Pan
+		'8/6': { type: 'noteon', channel: 0, note: 0x46, extendedModeOnly: true }, // Send
+		'8/7': { type: 'noteon', channel: 0, note: 0x47, extendedModeOnly: true }, // Device
+		'8/8': { type: 'noteon', channel: 0, note: 0x62, extendedModeOnly: true }, // Shift button - Does not support color at all - Extended mode only
 	},
 	command_clearPanel: function () {
 		return []
@@ -1104,8 +1118,9 @@ const AkaiAPCMiniLayout: MidiLayoutDefinition = {
 		const button = this.buttons[controlId]
 		if (!button) return []
 
-		const lpColorIndex = getClosestApcMiniColor(color) // There's only three colors!
+		let lpColorIndex = getClosestApcMiniColor(color) // There's only three colors!
 		if (lpColorIndex === -1) return []
+		else if (button.extendedModeOnly && lpColorIndex > 0) lpColorIndex = 1 // 0 is off, 1 is on, 2 is blink.
 		return [(button.type === 'noteon' ? 0x90 : 0xb0) | (button.channel & 0x0f), button.note & 0x7f, lpColorIndex & 0x7f]
 	},
 	isColorTooBlack: function (color) {
