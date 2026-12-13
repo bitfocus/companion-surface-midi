@@ -1086,6 +1086,30 @@ const AkaiAPCMiniLayout: MidiLayoutDefinition = {
 	// Works the same as the MK2 but only has 3 colors for the buttons. No specific documentation was found for this model.
 	...AkaiAPCMiniMK2Layout,
 	supportsBrightness: false, // NOPE, theres only 3 colors!!!
+	buttons: {
+		...AkaiAPCMiniMK2Layout.buttons,
+
+		// Replace the side buttons and the track buttons
+		'0/8': { type: 'noteon', channel: 0, note: 0x52, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+		'1/8': { type: 'noteon', channel: 0, note: 0x53, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+		'2/8': { type: 'noteon', channel: 0, note: 0x54, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+		'3/8': { type: 'noteon', channel: 0, note: 0x55, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+		'4/8': { type: 'noteon', channel: 0, note: 0x56, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+		'5/8': { type: 'noteon', channel: 0, note: 0x57, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+		'6/8': { type: 'noteon', channel: 0, note: 0x58, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+		'7/8': { type: 'noteon', channel: 0, note: 0x59, extendedModeOnly: true }, // Column 9 - Does not support RGB: off/on green - Extended mode only
+
+		// Row 9 - Track Buttons 1-8 - Does not support RGB: off/on red - Extended mode only
+		'8/0': { type: 'noteon', channel: 0, note: 0x40, extendedModeOnly: true },
+		'8/1': { type: 'noteon', channel: 0, note: 0x41, extendedModeOnly: true },
+		'8/2': { type: 'noteon', channel: 0, note: 0x42, extendedModeOnly: true },
+		'8/3': { type: 'noteon', channel: 0, note: 0x43, extendedModeOnly: true },
+		'8/4': { type: 'noteon', channel: 0, note: 0x44, extendedModeOnly: true },
+		'8/5': { type: 'noteon', channel: 0, note: 0x45, extendedModeOnly: true },
+		'8/6': { type: 'noteon', channel: 0, note: 0x46, extendedModeOnly: true },
+		'8/7': { type: 'noteon', channel: 0, note: 0x47, extendedModeOnly: true },
+		'8/8': { type: 'noteon', channel: 0, note: 0x62, extendedModeOnly: true }, // Shift button - Does not support color at all - Extended mode only
+	},
 	canChangePage: {
 		label:
 			'Track buttons 3 & 4 (arrow left and right) change Page ---- NOTE about controller: only Green, Red and Yellow colors are available on this controller!',
