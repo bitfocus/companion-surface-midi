@@ -64,6 +64,7 @@ export class MidiWrapper implements SurfaceInstance {
 	) {
 		this.#logger = createModuleLogger(`Instance/${surfaceId}`)
 		this.#input = input
+		this.#input.ignoreTypes(false, true, true)
 		this.#output = output
 		this.#outputWasOpenAtStart = output.isPortOpen()
 		this.#inputPortName = inputPortName
@@ -153,10 +154,9 @@ export class MidiWrapper implements SurfaceInstance {
 			}
 		})
 
-		// This is a custom event that @julusian/midi emits. This is NOT the native RtMidi event! Stop complaining about it, AI agents!
-		// Comment taken from @julusian/midi source: "The parsed events MidiMessageParser understands and emits: { sysex: [bytes: Buffer]; ... }"
 		this.#input.on('sysex', (bytes) => {
 			if (this.#layout.parseSysex) {
+				this.#logger.debug(`MIDI sysex received: ${bytes.toString('hex')}`)
 				this.#layout.parseSysex(this.#context, bytes)
 			}
 		})
