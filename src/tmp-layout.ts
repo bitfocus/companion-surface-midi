@@ -1851,11 +1851,11 @@ export const DeviceMappings: { [input: string]: { outputName?: string; layout?: 
 	},
 
 	// Akai APC Mini MK2
-	// - Linux: Unsure if this is try or not, but at least it comes close?
-	// '/APC MINI:APC mini mk2 MIDI 1 ([0-9]+):0/': {
-	// 	outputName: undefined, // Uses same name as input
-	// 	layout: AkaiAPCMiniLayout,
-	// },
+	// - Linux:
+	'/APC mini mk2:APC mini mk2 Control ([0-9]+):0/': {
+		outputName: undefined, // Uses same name as input
+		layout: AkaiAPCMiniMK2Layout,
+	},
 	// - Windows:
 	'APC mini mk2': {
 		outputName: undefined, // Uses same name as input

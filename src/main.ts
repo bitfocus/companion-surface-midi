@@ -32,7 +32,16 @@ const MidiPlugin: SurfacePlugin<MidiDeviceInfo> = {
 		const discovered: DetectionSurfaceInfo<MidiDeviceInfo>[] = []
 
 		const inputs = getInputs()
+		if (inputs[inputs.length - 1].startsWith('EXCEPTION: ')) {
+			logger.error('Failed to list inputs! ' + inputs[inputs.length - 1])
+			return []
+		}
 		const outputs = getOutputs()
+		if (outputs[outputs.length - 1].startsWith('EXCEPTION: ')) {
+			logger.error('Failed to list outputs! ' + outputs[outputs.length - 1])
+			return []
+		}
+		logger.debug('Inputs: ' + JSON.stringify(inputs))
 		let i = -1
 		for (const inputPortName of inputs) {
 			i++
@@ -76,6 +85,7 @@ const MidiPlugin: SurfacePlugin<MidiDeviceInfo> = {
 			}
 
 			if (deviceMapping.layout !== undefined) {
+				logger.debug('- Device detected: ' + inputPortName)
 				const findOutputName = outputName !== undefined ? outputName : inputPortName
 				discovered.push({
 					deviceHandle: `midi:${inputPortName}`,
