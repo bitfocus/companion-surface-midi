@@ -158,7 +158,7 @@ const MidiPlugin: SurfacePlugin<MidiDeviceInfo> = {
 							type: 'dropdown',
 							label: 'Enable printing of MIDI messages',
 							description:
-								'Enable the printing of MIDI Note On and Off, Control Change, and SysEx messages\n' +
+								'Enable the printing of MIDI Note On and Off, Control Change, and SysEx messages.\n' +
 								'In general, leave this disabled to avoid log flooding.',
 							choices: [
 								{ id: 'none', label: 'None' }, // TODO remove when multidropdown exists
