@@ -32,12 +32,12 @@ const MidiPlugin: SurfacePlugin<MidiDeviceInfo> = {
 		const discovered: DetectionSurfaceInfo<MidiDeviceInfo>[] = []
 
 		const inputs = getInputs()
-		if (inputs[inputs.length - 1].startsWith('EXCEPTION: ')) {
+		if (inputs.length > 0 && inputs[inputs.length - 1].startsWith('EXCEPTION: ')) {
 			logger.error('Failed to list inputs! ' + inputs[inputs.length - 1])
 			return []
 		}
 		const outputs = getOutputs()
-		if (outputs[outputs.length - 1].startsWith('EXCEPTION: ')) {
+		if (outputs.length > 0 && outputs[outputs.length - 1].startsWith('EXCEPTION: ')) {
 			logger.error('Failed to list outputs! ' + outputs[outputs.length - 1])
 			return []
 		}
