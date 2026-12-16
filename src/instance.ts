@@ -38,6 +38,7 @@ export class MidiWrapper implements SurfaceInstance {
 	readonly #ccListeners: Map<number, MidiButtonDefinitionWithId> = new Map()
 	#useBitmap: boolean = false
 	#extendedMode: boolean = false
+	#printMidiMessages: string[] = []
 
 	/**
 	 * Last drawn colours, to allow resending when brightness changes
@@ -84,7 +85,8 @@ export class MidiWrapper implements SurfaceInstance {
 		this.#configureLayoutListeners()
 
 		this.#input.on('noteon', (note, velocity, info) => {
-			this.#logger.debug(`MIDI noteon received: channel=${info.channel} note=${note} velocity=${velocity}`)
+			if (this.#printMidiMessages.includes('noteon'))
+				this.#logger.debug(`MIDI noteon received: channel=${info.channel} note=${note} velocity=${velocity}`)
 
 			const noteIdx = info.channel * 128 + note
 			const listener = this.#noteOnOffListeners.get(noteIdx)
@@ -111,7 +113,8 @@ export class MidiWrapper implements SurfaceInstance {
 		})
 
 		this.#input.on('noteoff', (note, velocity, info) => {
-			this.#logger.debug(`MIDI noteoff received: channel=${info.channel} note=${note} velocity=${velocity}`)
+			if (this.#printMidiMessages.includes('noteoff'))
+				this.#logger.debug(`MIDI noteoff received: channel=${info.channel} note=${note} velocity=${velocity}`)
 
 			const noteIdx = info.channel * 128 + note
 			const listener = this.#noteOnOffListeners.get(noteIdx)
@@ -128,7 +131,8 @@ export class MidiWrapper implements SurfaceInstance {
 		})
 
 		this.#input.on('cc', (param, value, info) => {
-			this.#logger.debug(`MIDI cc received: channel=${info.channel} param=${param} value=${value}`)
+			if (this.#printMidiMessages.includes('cc'))
+				this.#logger.debug(`MIDI cc received: channel=${info.channel} param=${param} value=${value}`)
 
 			const noteIdx = info.channel * 128 + param
 			const listener = this.#ccListeners.get(noteIdx)
@@ -155,8 +159,8 @@ export class MidiWrapper implements SurfaceInstance {
 		})
 
 		this.#input.on('sysex', (bytes) => {
+			if (this.#printMidiMessages.includes('sysex')) this.#logger.debug(`MIDI sysex received: ${bytes.toString('hex')}`)
 			if (this.#layout.parseSysex) {
-				this.#logger.debug(`MIDI sysex received: ${bytes.toString('hex')}`)
 				this.#layout.parseSysex(this.#context, bytes)
 			}
 		})
@@ -265,6 +269,7 @@ export class MidiWrapper implements SurfaceInstance {
 	async updateConfig(config: Record<string, any>): Promise<void> {
 		this.#extendedMode = config?.extendedMode === true
 		this.#useBitmap = config?.useBitmap === true
+		this.#printMidiMessages = (config?.printMidiMessages ?? '').split('_')
 		this.#configureLayoutListeners()
 	}
 

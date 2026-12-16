@@ -153,6 +153,31 @@ const MidiPlugin: SurfacePlugin<MidiDeviceInfo> = {
 							isVisibleExpression: `${Object.values(layout.buttons).find((btn) => btn?.extendedModeOnly === true) ? 1 : 0} == 1`,
 							default: false,
 						},
+						{
+							id: 'printMidiMessages',
+							type: 'dropdown',
+							label: 'Enable printing of MIDI messages',
+							description:
+								'Enable the printing of MIDI Note On and Off, Control Change, and SysEx messages\n' +
+								'In general, leave this disabled to avoid log flooding.',
+							choices: [
+								{ id: 'none', label: 'None' }, // TODO remove when multidropdown exists
+								{ id: 'noteon_noteoff', label: 'Note On/Off' },
+								{ id: 'cc', label: 'Control Change' },
+								{ id: 'sysex', label: 'SysEx' },
+								{ id: 'noteon_noteoff_cc', label: 'Note On/Off & Control Change' },
+								{ id: 'noteon_noteoff_sysex', label: 'Note On/Off & SysEx' },
+								{ id: 'cc_sysex', label: 'Control Change & SysEx' },
+								{ id: 'noteon_noteoff_cc_sysex', label: 'Note On/Off & Control Change & SysEx' },
+
+								// Hopefully we will get multidropdown for surfaces soon...
+								// { id: 'noteon', label: 'Note On' },
+								// { id: 'noteoff', label: 'Note Off' },
+								// { id: 'cc', label: 'Control Change' },
+								// { id: 'sysex', label: 'SysEx' },
+							],
+							default: 'none',
+						},
 					],
 					location: null,
 				},
